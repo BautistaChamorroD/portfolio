@@ -1,0 +1,53 @@
+<section id="contact" class="section section--alt contact" aria-labelledby="contact-title">
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="container contact__inner">
+    <div class="contact__head" appReveal>
+      <span class="contact__index">{{ t().index }}</span>
+      <h2 id="contact-title">
+        {{ t().title }}<span class="accent">{{ t().titleAccent }}</span>
+      </h2>
+      <p>{{ t().text }}</p>
+    </div>
+
+    <div class="rows" appReveal>
+      <a class="row" [href]="'mailto:' + profile.email">
+        <app-icon name="mail" [size]="18" />
+        <span class="row__label">{{ t().labels.email }}</span>
+        <span class="row__value">{{ profile.email }}</span>
+      </a>
+      <a class="row" [href]="profile.linkedinUrl" target="_blank" rel="noopener">
+        <app-icon name="linkedin" [size]="18" />
+        <span class="row__label">{{ t().labels.linkedin }}</span>
+        <span class="row__value">{{ profile.linkedinLabel }}</span>
+      </a>
+      <a class="row" [href]="profile.githubUrl" target="_blank" rel="noopener">
+        <app-icon name="code" [size]="18" />
+        <span class="row__label">{{ t().labels.github }}</span>
+        <span class="row__value">{{ profile.githubLabel }}</span>
+      </a>
+      <a class="row" [href]="profile.whatsappUrl" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" [size]="18" />
+        <span class="row__label">{{ t().labels.whatsapp }}</span>
+        <span class="row__value">{{ profile.whatsappLabel }}</span>
+      </a>
+      <div class="row">
+        <app-icon name="pin" [size]="18" />
+        <span class="row__label">{{ t().labels.location }}</span>
+        <span class="row__value">{{ t().location }}</span>
+      </div>
+      <a class="row" [href]="profile.cvUrl" download>
+        <app-icon name="download" [size]="18" />
+        <span class="row__label">{{ t().labels.cv }}</span>
+        <span class="row__value row__value--accent">{{ t().cvAction }}</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <span>© {{ year }} {{ profile.displayName }} · {{ t().footer }}</span>
+      <a class="footer__top" [routerLink]="[]" fragment="home">
+        {{ t().backToTop }}
+        <app-icon name="arrow-up" [size]="14" />
+      </a>
+    </footer>
+  </div>
+</section>

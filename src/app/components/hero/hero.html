@@ -1,0 +1,183 @@
+<section id="home" class="hero">
+  <div class="hero__grid-bg" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="badge">
+        <span class="badge__dot" aria-hidden="true"></span>
+        {{ t().badge }}
+      </p>
+
+      <div class="hero__titles">
+        <p class="hero__hello">{{ t().hello }}</p>
+        <h1>
+          <span>{{ t().titleLine1 }}</span>
+          <span>{{ t().titleLine2 }}<span class="accent">.</span></span>
+        </h1>
+      </div>
+
+      <p class="hero__pitch">{{ t().pitch }}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" [routerLink]="[]" fragment="projects">
+          {{ t().ctaProjects }}
+          <app-icon name="arrow-right" />
+        </a>
+        <a class="btn btn--ghost" [routerLink]="[]" fragment="contact">{{ t().ctaTalk }}</a>
+      </div>
+
+      <a class="hero__now" [routerLink]="[]" fragment="projects">
+        <span class="accent">&gt;</span>
+        <span>{{ t().nowPrefix }} <strong>Staffly</strong>{{ t().nowSuffix }}</span>
+      </a>
+    </div>
+
+    <div class="ws">
+      <div class="ws__glow" aria-hidden="true"></div>
+      <div class="ws__window">
+        <div class="ws__titlebar">
+          <span class="ws__dot" aria-hidden="true"></span>
+          <span class="ws__dot" aria-hidden="true"></span>
+          <span class="ws__dot" aria-hidden="true"></span>
+          <span class="ws__path">~/bautista</span>
+        </div>
+
+        <div class="ws__body">
+          <nav class="explorer" [attr.aria-label]="t().explorer">
+            <span class="explorer__label">{{ t().explorer }}</span>
+            <span class="explorer__folder">▾ bautista</span>
+            <button type="button" class="explorer__item" (click)="show('profile')">
+              <span class="explorer__file explorer__file--cs" aria-hidden="true"></span
+              >{{ t().profileFile }}
+            </button>
+            <button type="button" class="explorer__item" (click)="show('readme')">
+              <span class="explorer__file explorer__file--md" aria-hidden="true"></span>README.md
+            </button>
+            <span class="explorer__folder explorer__folder--nested"
+              >▾ {{ t().projectsFolder }}</span
+            >
+            <a class="explorer__item explorer__item--deep" [routerLink]="[]" fragment="projects">
+              <span class="explorer__file explorer__file--dir" aria-hidden="true"></span>staffly
+            </a>
+            <span class="explorer__leaf">backend</span>
+            <span class="explorer__leaf">frontend</span>
+            <span class="explorer__leaf">docs</span>
+          </nav>
+
+          <div class="editor">
+            <div class="tabs">
+              <button
+                type="button"
+                class="tab"
+                [class.tab--active]="tab() === 'profile'"
+                [attr.aria-pressed]="tab() === 'profile'"
+                (click)="show('profile')"
+              >
+                {{ t().profileFile }}
+              </button>
+              <button
+                type="button"
+                class="tab"
+                [class.tab--active]="tab() === 'readme'"
+                [attr.aria-pressed]="tab() === 'readme'"
+                (click)="show('readme')"
+              >
+                README.md
+              </button>
+            </div>
+
+            @if (tab() === 'profile') {
+              <div class="code">
+                <div class="line">
+                  <span class="num" aria-hidden="true">1</span
+                  ><span class="c-muted">// {{ t().profileFile }}</span>
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">2</span
+                  ><span
+                    ><span class="c-kw">var</span> bautista = <span class="c-kw">new</span>{{ ' '
+                    }}<span class="c-type">{{ t().codeType }}</span></span
+                  >
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">3</span><span>{{ '{' }}</span>
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">4</span
+                  ><span
+                    >{{ indent }}{{ fields().role }} =
+                    <span class="c-str">"Full Stack"</span>,</span
+                  >
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">5</span
+                  ><span
+                    >{{ indent }}{{ fields().studies }} =
+                    <span class="c-str">"{{ t().studiesValue }}"</span>,</span
+                  >
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">6</span
+                  ><span
+                    >{{ indent }}{{ fields().backend }} = [<span class="c-str">".NET"</span>,
+                    <span class="c-str">"Spring Boot"</span>],</span
+                  >
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">7</span
+                  ><span
+                    >{{ indent }}{{ fields().frontend }} = [<span class="c-str">"Angular"</span>,
+                    <span class="c-str">"JS"</span>],</span
+                  >
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">8</span
+                  ><span
+                    >{{ indent }}{{ fields().data }} = [<span class="c-str">"SQL Server"</span>,
+                    <span class="c-str">"PostgreSQL"</span>],</span
+                  >
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">9</span
+                  ><span
+                    >{{ indent }}{{ fields().available }} = <span class="c-kw">true</span>,</span
+                  >
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">10</span><span>{{ '};' }}</span>
+                </div>
+              </div>
+              <div class="status"><span>main</span><span>C# · UTF-8</span></div>
+            } @else {
+              <div class="code code--wrap">
+                <div class="line">
+                  <span class="num" aria-hidden="true">1</span><span class="c-str"># Bautista</span>
+                </div>
+                <div class="line"><span class="num" aria-hidden="true">2</span><span></span></div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">3</span><span>{{ t().readme.tagline }}</span>
+                </div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">4</span><span>{{ t().readme.motto }}</span>
+                </div>
+                <div class="line"><span class="num" aria-hidden="true">5</span><span></span></div>
+                <div class="line">
+                  <span class="num" aria-hidden="true">6</span
+                  ><span class="c-str">## {{ t().readme.nowTitle }}</span>
+                </div>
+                @for (item of t().readme.now; track item; let i = $index) {
+                  <div class="line">
+                    <span class="num" aria-hidden="true">{{ i + 7 }}</span
+                    ><span><span class="c-kw">-</span> {{ item }}</span>
+                  </div>
+                }
+                <div class="line"><span class="num" aria-hidden="true">10</span><span></span></div>
+              </div>
+              <div class="status"><span>main</span><span>Markdown · UTF-8</span></div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

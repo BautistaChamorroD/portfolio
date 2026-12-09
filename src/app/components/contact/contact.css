@@ -1,0 +1,121 @@
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding: 112px 0 80px;
+}
+.contact__glow {
+  position: absolute;
+  left: -10%;
+  top: -40%;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(closest-side, var(--glow-soft), transparent);
+}
+.contact__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.contact__head {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.contact__index {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(56px, 9vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.accent {
+  color: var(--accent);
+}
+.contact__head p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-2);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.rows {
+  display: grid;
+  column-gap: 48px;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+}
+.row {
+  display: grid;
+  grid-template-columns: 24px 120px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+a.row:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.row app-icon {
+  color: var(--muted);
+}
+.row__label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.row__value {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.row__value--accent {
+  color: var(--accent);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.footer__top:hover {
+  border-color: var(--line-3);
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .contact {
+    padding: 80px 0 56px;
+  }
+  .row {
+    grid-template-columns: 22px 88px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .row__value {
+    font-size: 14px;
+  }
+}

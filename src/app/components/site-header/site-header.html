@@ -1,0 +1,36 @@
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" [routerLink]="[]" fragment="home" aria-label="Bautista">
+      bautista<span class="logo__slash">/</span><span class="logo__dev">dev</span>
+    </a>
+
+    <nav class="nav" [attr.aria-label]="t().label">
+      <div class="nav__links">
+        <a [routerLink]="[]" fragment="about">{{ t().about }}</a>
+        <a [routerLink]="[]" fragment="stack">{{ t().stack }}</a>
+        <a [routerLink]="[]" fragment="journey">{{ t().journey }}</a>
+        <a [routerLink]="[]" fragment="projects">{{ t().projects }}</a>
+        <a [routerLink]="[]" fragment="services">{{ t().services }}</a>
+      </div>
+
+      <div class="lang">
+        @if (esActive()) {
+          <span class="lang__item lang__item--active" aria-current="true">ES</span>
+          <a class="lang__item" routerLink="/en" lang="en" [attr.aria-label]="t().otherLangLabel"
+            >EN</a
+          >
+        } @else {
+          <a class="lang__item" routerLink="/" lang="es" [attr.aria-label]="t().otherLangLabel"
+            >ES</a
+          >
+          <span class="lang__item lang__item--active" aria-current="true">EN</span>
+        }
+      </div>
+
+      <a class="contact" [routerLink]="[]" fragment="contact">
+        <app-icon name="send" />
+        {{ t().contact }}
+      </a>
+    </nav>
+  </div>
+</header>
