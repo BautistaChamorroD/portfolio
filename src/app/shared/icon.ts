@@ -92,6 +92,17 @@ import { IconName } from '../i18n/content';
           <path d="m7 10 5 5 5-5" />
           <path d="M5 21h14" />
         }
+        @case ('pause') {
+          <path d="M9 5v14" />
+          <path d="M15 5v14" />
+        }
+        @case ('play') {
+          <path d="M7 5v14l12-7z" />
+        }
+        @case ('close') {
+          <path d="M6 6l12 12" />
+          <path d="M18 6 6 18" />
+        }
       }
     </svg>
   `,

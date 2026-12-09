@@ -14,7 +14,45 @@ export type IconName =
   | 'code'
   | 'whatsapp'
   | 'pin'
-  | 'download';
+  | 'download'
+  | 'pause'
+  | 'play'
+  | 'close';
+
+export interface ShowcaseScreen {
+  id: string;
+  title: string;
+  description: string;
+  alt: string;
+  /** 'desktop': captura de escritorio (1280w + 2560w). 'mobile': captura de celular sola. */
+  kind: 'desktop' | 'mobile';
+  src: string;
+  srcLarge: string | null;
+  width: number;
+  height: number;
+}
+
+export interface ProjectShowcase {
+  label: string;
+  pauseLabel: string;
+  playLabel: string;
+  openLabel: string;
+  closeLabel: string;
+  /** Solo si las capturas están en otro idioma que la página. */
+  uiNote: string | null;
+  screens: ShowcaseScreen[];
+}
+
+export interface CaseStudy {
+  problemTitle: string;
+  problem: string;
+  roleTitle: string;
+  role: string;
+  decisionsTitle: string;
+  decisions: string[];
+  learningsTitle: string;
+  learnings: string[];
+}
 
 export interface StackGroup {
   label: string;
@@ -91,10 +129,12 @@ export interface Content {
     tag: string;
     status: string;
     description: string;
-    bullets: string[];
+    showcase: ProjectShowcase;
+    caseStudy: CaseStudy;
     techLabel: string;
     tech: string[];
     cta: string;
+    demo: { url: string | null; label: string };
     privateNote: string;
     diagram: {
       label: string;
@@ -293,41 +333,150 @@ const ES: Content = {
     status: 'En desarrollo',
     description:
       'Un sistema para que pymes y empresas gestionen a su personal desde un mismo lugar: horarios, disponibilidad, adelantos y liquidaciones.',
-    bullets: [
-      'Multiempresa: cada empresa ve solo sus datos.',
-      'Cuatro roles con su propio alcance: dueño, RR. HH., supervisor y empleado.',
-      'Inicio de sesión con JWT y renovación de sesión.',
-      'Requerimientos, modelo de datos y decisiones documentados antes de programar.',
-      'Auditoría de seguridad con IA y requisitos de privacidad pensados para la Ley 25.326.',
-    ],
+    showcase: {
+      label: 'Recorrido por Staffly',
+      pauseLabel: 'Pausar',
+      playLabel: 'Reproducir',
+      openLabel: 'Ver captura en grande',
+      closeLabel: 'Cerrar',
+      uiNote: null,
+      screens: [
+        {
+          id: 'horarios',
+          title: 'Grilla de turnos',
+          description:
+            'Armá la semana por sucursal con turnos tipo y mirá al instante qué días tienen la cobertura completa y dónde falta gente.',
+          alt: 'Grilla semanal de turnos de la sucursal Depósito Central, del 7 al 13 de diciembre: columnas por día con cuatro empleados en el turno mañana y tres en el de tarde, un aviso de que faltan 2 personas (martes y jueves a la tarde), el feriado del 8 marcado, el miércoles 9 resaltado como hoy y el domingo cerrado.',
+          kind: 'desktop',
+          src: '/projects/staffly/horarios-1280.webp',
+          srcLarge: '/projects/staffly/horarios-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'empleados',
+          title: 'Legajo de empleados',
+          description:
+            'Buscá por nombre, documento o CUIL y filtrá por estado y sucursal para ver quién está activo, de licencia, suspendido o dado de baja, y a quién le queda algo por liquidar.',
+          alt: 'Tabla de empleados filtrada por la sucursal Centro de Distribución Norte, con 11 resultados: cada fila muestra nombre, sucursal, puesto, estado laboral (activo, en licencia, suspendido o baja) y estado de liquidación (al día o pendiente), con acciones de disponibilidad, edición y cambio de estado, y la paginación al pie.',
+          kind: 'desktop',
+          src: '/projects/staffly/empleados-1280.webp',
+          srcLarge: '/projects/staffly/empleados-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'licencias',
+          title: 'Licencias y vacaciones',
+          description:
+            'RRHH define los tipos de licencia (pagas o no, con cupo anual o marcadas como sensibles) y revisa las solicitudes: cada una muestra su estado y, si se rechazó, el motivo.',
+          alt: 'Pantalla de licencias: arriba, el catálogo de tipos de licencia (Enfermedad, Examen, Trámite personal y Vacaciones, con su condición de paga, cupo anual o sensible); abajo, el listado de solicitudes con una licencia por enfermedad aprobada y un pedido de vacaciones rechazado por cobertura insuficiente.',
+          kind: 'desktop',
+          src: '/projects/staffly/licencias-1280.webp',
+          srcLarge: '/projects/staffly/licencias-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'liquidacion',
+          title: 'Resumen de liquidación',
+          description:
+            'Un período en curso por grupo de liquidación (mensual y quincenal), cada uno con su bruto estimado y los avisos de lo que falta resolver antes de liquidar, junto a las últimas liquidaciones cerradas.',
+          alt: 'Panel de liquidación con dos tarjetas de período en curso: el grupo General (mensual, 1 al 31 de diciembre, 11 empleados) y el grupo Quincenal (1 al 15 de diciembre, 10 empleados), cada una con el bruto estimado y sus avisos (turnos sin marcar, licencias sin aprobar y adelantos a descontar); debajo, una tabla con las últimas liquidaciones cerradas de noviembre de cada grupo.',
+          kind: 'desktop',
+          src: '/projects/staffly/liquidacion-1280.webp',
+          srcLarge: '/projects/staffly/liquidacion-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'indicadores',
+          title: 'Tablero de indicadores',
+          description:
+            'Cuánto costó el personal en el último mes cerrado, cómo viene contra el anterior, en qué se va la plata y qué sucursal sale más cara por hora.',
+          alt: 'Tablero de indicadores de noviembre: tarjetas de costo de sueldos (con la variación contra octubre), costo por hora trabajada, horas extra y adelantos sin descontar; un gráfico de barras de septiembre a noviembre con la estimación de diciembre, un gráfico de anillo con sueldo base, adicionales y horas extra, el costo por sucursal de las tres sucursales y las ausencias del mes (vacaciones y enfermedad).',
+          kind: 'desktop',
+          src: '/projects/staffly/indicadores-1280.webp',
+          srcLarge: '/projects/staffly/indicadores-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'mis-turnos',
+          title: 'Mis turnos',
+          description:
+            'Desde el celular, cada empleado ve sus próximos turnos y recibe un aviso cuando se publica una semana nueva.',
+          alt: 'Vista mobile de un empleado: aviso de horarios publicados para la semana del 14 de diciembre y la lista de sus siete próximos turnos, del 9 al 19 de diciembre, con fecha, horario, sucursal y estado (confirmado o planificado).',
+          kind: 'mobile',
+          src: '/projects/staffly/mis-turnos-mobile.webp',
+          srcLarge: null,
+          width: 780,
+          height: 1688,
+        },
+      ],
+    },
+    caseStudy: {
+      problemTitle: 'El problema',
+      problem:
+        'La idea nació viendo cómo algunas sucursales asignaban a mano los turnos de su personal, y cada cambio se volvía un lío. Lo mismo pasaba con las licencias y los sueldos, cada cosa por su lado, y así es fácil que queden días sin cobertura, licencias que nadie aprobó o adelantos que no se descuentan. Staffly junta todo en un solo flujo: lo que se planifica en la grilla es lo que después se liquida.',
+      roleTitle: 'Mi rol',
+      role: 'Lo diseñé y desarrollé solo, de punta a punta: requerimientos, modelo de datos, API REST, seguridad, interfaz y pruebas automatizadas.',
+      decisionsTitle: 'Decisiones técnicas',
+      decisions: [
+        'Autenticación con JWT de vida corta más refresh token. En el frontend el token vive solo en memoria, no en localStorage, para reducir el riesgo de XSS. Las sesiones se pueden revocar por versión de credencial, el login tiene límite de intentos y el administrador de la plataforma usa MFA con TOTP.',
+        'Multiempresa con doble barrera: cada consulta filtra por empresa y además un filtro de Hibernate se activa en cada request. Así un error en una consulta no expone datos de otra empresa.',
+        'Código organizado por módulo de dominio (empleados, horarios, licencias, nómina, recibos) tanto en el backend como en el frontend. El cálculo de horas usa el patrón Strategy para tratar aparte las horas comunes, las extra y los feriados.',
+        'Esquema versionado con Flyway, validación de entrada con Bean Validation, errores centralizados en un único manejador y listados paginados en la API.',
+        'Privacidad pensada para la Ley 25.326: aceptación de términos, pedidos de acceso o supresión de datos y baja de empresa, más una auditoría de seguridad hecha con IA.',
+      ],
+      learningsTitle: 'Aprendizajes',
+      learnings: [
+        'Planificar y estructurar el proyecto antes de arrancar (requerimientos, modelo de datos, módulos) hace que cada parte nueva encaje sin rehacer lo anterior.',
+        'Lo que ve el cliente es lo que importa: mostrar avances temprano y escuchar su feedback es lo que marca el rumbo del producto.',
+        'El objetivo no es sumar funciones, sino hacerle la vida más fácil al cliente: menos pasos, menos errores y menos tiempo perdido en planillas.',
+      ],
+    },
     techLabel: 'Tecnologías',
-    tech: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Angular', 'Tailwind', 'JWT', 'JUnit'],
+    tech: [
+      'Java 21',
+      'Spring Boot 3.5',
+      'PostgreSQL 16',
+      'Angular 21',
+      'Tailwind CSS 4',
+      'JWT',
+      'Flyway',
+      'JUnit',
+      'Docker',
+    ],
     cta: 'Consultar por Staffly',
+    demo: { url: null, label: 'Probar demo' },
     privateNote: 'Código privado · producto comercial',
     diagram: {
       label: 'Arquitectura de Staffly',
-      caption: 'Las capturas de la app llegan cuando esté terminada.',
+      caption: 'Cómo está hecho',
       frontend: {
         kicker: 'Frontend',
-        title: 'Angular + Tailwind',
-        detail: 'Una vista por rol: dueño, RR. HH., supervisor y empleado.',
+        title: 'Angular 21 + Tailwind 4',
+        detail: 'Una vista por rol: administración, RR. HH., supervisión y empleado.',
       },
       api: 'API REST · JWT',
       backend: {
         kicker: 'Backend',
-        title: 'Spring Boot',
+        title: 'Spring Boot 3.5',
         modules: [
-          'Autenticación y roles',
-          'Filtro por empresa',
-          'Horarios y disponibilidad',
-          'Adelantos y liquidaciones',
+          'Seguridad: JWT, refresh y MFA',
+          'Multiempresa y roles',
+          'Sucursales y empleados',
+          'Turnos, disponibilidad y licencias',
+          'Nómina, recibos y adelantos',
+          'Reportes y auditoría',
         ],
       },
       orm: 'Spring Data JPA',
       database: {
         kicker: 'Base de datos',
-        title: 'PostgreSQL',
-        detail: 'Datos aislados por empresa.',
+        title: 'PostgreSQL 16',
+        detail: 'Datos aislados por empresa, con migraciones en Flyway.',
       },
     },
   },
@@ -541,38 +690,151 @@ const EN: Content = {
     status: 'In development',
     description:
       'A system for small businesses and larger companies to manage their staff in one place: schedules, availability, salary advances and payroll.',
-    bullets: [
-      'Multi-tenant: each company only sees its own data.',
-      'Four roles, each with its own scope: owner, HR, supervisor and employee.',
-      'JWT authentication with session refresh.',
-      'Requirements, data model and decisions documented before writing code.',
-      "AI-assisted security audit and privacy requirements designed around Argentina's data protection law (Ley 25.326).",
-    ],
+    showcase: {
+      label: 'Staffly tour',
+      pauseLabel: 'Pause',
+      playLabel: 'Play',
+      openLabel: 'View larger screenshot',
+      closeLabel: 'Close',
+      uiNote: "The app's interface is in Spanish.",
+      screens: [
+        {
+          id: 'horarios',
+          title: 'Weekly schedule',
+          description:
+            "Build each location's week from shift templates and see right away which days are fully covered and where you're short.",
+          alt: 'Weekly shift grid for the Depósito Central location, December 7–13: one column per day with four employees on the morning shift and three in the afternoon, a warning that 2 people are missing (Tuesday and Thursday afternoon), the holiday on the 8th flagged, Wednesday the 9th highlighted as today and Sunday closed.',
+          kind: 'desktop',
+          src: '/projects/staffly/horarios-1280.webp',
+          srcLarge: '/projects/staffly/horarios-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'empleados',
+          title: 'Employee directory',
+          description:
+            "Search by name or ID number and filter by status and location to see who's active, on leave, suspended or gone, and who still has something pending on payroll.",
+          alt: 'Employee table filtered by the Centro de Distribución Norte location, with 11 results: each row shows name, location, job title, employment status (active, on leave, suspended or terminated) and payroll status (up to date or pending), with availability, edit and status actions, and pagination at the bottom.',
+          kind: 'desktop',
+          src: '/projects/staffly/empleados-1280.webp',
+          srcLarge: '/projects/staffly/empleados-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'licencias',
+          title: 'Leave requests',
+          description:
+            'HR sets up leave types (paid or unpaid, with a yearly allowance or flagged as sensitive) and reviews requests: each one shows its status and, if it was rejected, why.',
+          alt: "Leave screen: at the top, the catalog of leave types (Sick leave, Exam, Personal errand and Vacation, showing whether each is paid, its yearly allowance or that it's sensitive); below, the list of requests with an approved sick leave and a vacation request rejected for insufficient coverage.",
+          kind: 'desktop',
+          src: '/projects/staffly/licencias-1280.webp',
+          srcLarge: '/projects/staffly/licencias-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'liquidacion',
+          title: 'Payroll overview',
+          description:
+            'One open pay period per pay group (monthly and biweekly), each with its estimated gross and a list of what still needs fixing before payroll, next to the latest closed runs.',
+          alt: "Payroll panel with two open-period cards: the General group (monthly, December 1–31, 11 employees) and the Quincenal group (biweekly, December 1–15, 10 employees), each with its estimated gross and warnings (unmarked shifts, unapproved leave and advances to deduct); below, a table with each group's latest closed November payroll.",
+          kind: 'desktop',
+          src: '/projects/staffly/liquidacion-1280.webp',
+          srcLarge: '/projects/staffly/liquidacion-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'indicadores',
+          title: 'Cost dashboard',
+          description:
+            'What your staff cost in the last closed month, how it compares with the month before, where the money goes and which location costs the most per hour.',
+          alt: "November dashboard: cards for payroll cost (with the change versus October), cost per hour worked, overtime and outstanding advances; a bar chart from September to November plus the December estimate, a donut chart split into base pay, extras and overtime, cost for each of the three locations and the month's absences (vacation and sick leave).",
+          kind: 'desktop',
+          src: '/projects/staffly/indicadores-1280.webp',
+          srcLarge: '/projects/staffly/indicadores-2560.webp',
+          width: 1280,
+          height: 750,
+        },
+        {
+          id: 'mis-turnos',
+          title: 'My shifts',
+          description:
+            'From their phone, each employee sees their upcoming shifts and gets notified when a new week is published.',
+          alt: 'Employee mobile view: a notice that the schedule for the week of December 14 is out, and a list of their next seven shifts, December 9–19, with date, hours, location and status (confirmed or planned).',
+          kind: 'mobile',
+          src: '/projects/staffly/mis-turnos-mobile.webp',
+          srcLarge: null,
+          width: 780,
+          height: 1688,
+        },
+      ],
+    },
+    caseStudy: {
+      problemTitle: 'The problem',
+      problem:
+        "The idea came from watching some locations assign their staff's shifts by hand, where every change turned into a mess. Leave and payroll were handled separately too, which makes it easy to end up with uncovered days, leave nobody approved or advances that never get deducted. Staffly puts it all in one flow: what's planned on the schedule is what ends up on the payslip.",
+      roleTitle: 'My role',
+      role: 'I designed and built it on my own, end to end: requirements, data model, REST API, security, UI and automated tests.',
+      decisionsTitle: 'Technical decisions',
+      decisions: [
+        'Short-lived JWTs plus refresh tokens. On the frontend the token lives only in memory (never in localStorage) to limit XSS exposure. Sessions can be revoked through a credential version, login attempts are rate-limited, and platform admins use TOTP-based MFA.',
+        "Multi-tenancy with two layers of protection: every query filters by company, and a Hibernate filter is switched on for every request, so a single buggy query can't leak another tenant's data.",
+        'Code organized by domain module (employees, scheduling, leave, payroll, payslips) on both backend and frontend. Hour calculation uses the Strategy pattern so regular, overtime and holiday hours are handled separately.',
+        'Schema versioned with Flyway, input validated with Bean Validation, errors handled in one central place and paginated list endpoints.',
+        "Privacy designed around Argentina's data protection law (Ley 25.326): terms acceptance, data access and deletion requests and tenant offboarding, plus an AI-assisted security audit.",
+      ],
+      learningsTitle: 'What I learned',
+      learnings: [
+        "Planning and structuring the project before writing code (requirements, data model, modules) lets each new piece fit in without redoing what's already there.",
+        'What the client sees is what matters: showing progress early and listening to their feedback is what steers the product.',
+        "The goal isn't to add features but to make the client's life easier: fewer steps, fewer mistakes and less time lost on spreadsheets.",
+      ],
+    },
     techLabel: 'Technologies',
-    tech: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Angular', 'Tailwind', 'JWT', 'JUnit'],
+    tech: [
+      'Java 21',
+      'Spring Boot 3.5',
+      'PostgreSQL 16',
+      'Angular 21',
+      'Tailwind CSS 4',
+      'JWT',
+      'Flyway',
+      'JUnit',
+      'Docker',
+    ],
     cta: 'Ask about Staffly',
+    demo: { url: null, label: 'Try the demo' },
     privateNote: 'Private code · commercial product',
     diagram: {
       label: 'Staffly architecture',
-      caption: 'App screenshots coming once it is finished.',
+      caption: "How it's built",
       frontend: {
         kicker: 'Frontend',
-        title: 'Angular + Tailwind',
-        detail: 'One view per role: owner, HR, supervisor and employee.',
+        title: 'Angular 21 + Tailwind 4',
+        detail: 'One view per role: admin, HR, supervisor and employee.',
       },
       api: 'REST API · JWT',
       backend: {
         kicker: 'Backend',
-        title: 'Spring Boot',
+        title: 'Spring Boot 3.5',
         modules: [
-          'Authentication and roles',
-          'Per-company filter',
-          'Schedules and availability',
-          'Advances and payroll',
+          'Security: JWT, refresh and MFA',
+          'Multi-tenancy and roles',
+          'Locations and employees',
+          'Shifts, availability and leave',
+          'Payroll, payslips and advances',
+          'Reports and audit log',
         ],
       },
       orm: 'Spring Data JPA',
-      database: { kicker: 'Database', title: 'PostgreSQL', detail: 'Data isolated per company.' },
+      database: {
+        kicker: 'Database',
+        title: 'PostgreSQL 16',
+        detail: 'Data isolated per company, with Flyway migrations.',
+      },
     },
   },
   services: {

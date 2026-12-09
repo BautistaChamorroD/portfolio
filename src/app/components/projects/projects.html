@@ -7,73 +7,116 @@
       headingId="projects-title"
     />
 
-    <article class="project" appReveal>
-      <figure class="arch">
-        <figcaption class="arch__label">{{ t().diagram.label }}</figcaption>
-
-        <div class="node">
-          <span class="node__kicker">{{ t().diagram.frontend.kicker }}</span>
-          <strong class="node__title">{{ t().diagram.frontend.title }}</strong>
-          <span class="node__detail">{{ t().diagram.frontend.detail }}</span>
+    <article class="project" aria-labelledby="staffly-title">
+      <header class="head" appReveal>
+        <div class="head__meta">
+          <span class="head__tag">{{ t().tag }}</span>
+          <span class="head__status">{{ t().status }}</span>
         </div>
+        <h3 id="staffly-title">Staffly</h3>
+        <p class="head__desc">{{ t().description }}</p>
+      </header>
 
-        <div class="edge" aria-hidden="true">
-          <span class="edge__line"></span>
-          <span class="edge__label">{{ t().diagram.api }}</span>
-        </div>
+      <app-project-showcase appReveal [t]="t().showcase" [address]="address()" />
 
-        <div class="node node--main">
-          <span class="node__kicker">{{ t().diagram.backend.kicker }}</span>
-          <strong class="node__title">{{ t().diagram.backend.title }}</strong>
-          <ul class="modules">
-            @for (module of t().diagram.backend.modules; track module) {
-              <li>{{ module }}</li>
+      <div class="body">
+        <div class="case" appReveal>
+          <div class="case__block">
+            <h4 class="kicker">{{ t().caseStudy.problemTitle }}</h4>
+            <p>{{ t().caseStudy.problem }}</p>
+          </div>
+          <div class="case__block">
+            <h4 class="kicker">{{ t().caseStudy.roleTitle }}</h4>
+            <p>{{ t().caseStudy.role }}</p>
+          </div>
+          <div class="case__block">
+            <h4 class="kicker">{{ t().caseStudy.decisionsTitle }}</h4>
+            <ul class="bullets">
+              @for (decision of t().caseStudy.decisions; track decision) {
+                <li>
+                  <span class="bullets__arrow" aria-hidden="true">→</span><span>{{ decision }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+          <div class="case__block">
+            <h4 class="kicker">{{ t().caseStudy.learningsTitle }}</h4>
+            <ul class="bullets">
+              @for (learning of t().caseStudy.learnings; track learning) {
+                <li>
+                  <span class="bullets__arrow" aria-hidden="true">→</span><span>{{ learning }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <ul class="tech" [attr.aria-label]="t().techLabel">
+            @for (tech of t().tech; track tech) {
+              <li>{{ tech }}</li>
             }
           </ul>
+
+          <div class="actions">
+            @if (t().demo.url; as url) {
+              <a class="btn btn--primary" [href]="url" target="_blank" rel="noopener">
+                {{ t().demo.label }}
+                <app-icon name="arrow-up-right" />
+              </a>
+            }
+            <a
+              class="btn"
+              [class.btn--primary]="!t().demo.url"
+              [class.btn--ghost]="t().demo.url"
+              [routerLink]="[]"
+              fragment="contact"
+            >
+              {{ t().cta }}
+              <app-icon name="arrow-right" />
+            </a>
+            <span class="actions__private">
+              <app-icon name="lock" [size]="15" />
+              {{ t().privateNote }}
+            </span>
+          </div>
         </div>
 
-        <div class="edge" aria-hidden="true">
-          <span class="edge__line"></span>
-          <span class="edge__label">{{ t().diagram.orm }}</span>
-        </div>
+        <div class="built" appReveal>
+          <h4 class="kicker">{{ t().diagram.caption }}</h4>
+          <figure class="arch">
+            <figcaption class="arch__label">{{ t().diagram.label }}</figcaption>
 
-        <div class="node">
-          <span class="node__kicker">{{ t().diagram.database.kicker }}</span>
-          <strong class="node__title">{{ t().diagram.database.title }}</strong>
-          <span class="node__detail">{{ t().diagram.database.detail }}</span>
-        </div>
+            <div class="node">
+              <span class="node__kicker">{{ t().diagram.frontend.kicker }}</span>
+              <strong class="node__title">{{ t().diagram.frontend.title }}</strong>
+              <span class="node__detail">{{ t().diagram.frontend.detail }}</span>
+            </div>
 
-        <p class="arch__caption">{{ t().diagram.caption }}</p>
-      </figure>
+            <div class="edge" aria-hidden="true">
+              <span class="edge__line"></span>
+              <span class="edge__label">{{ t().diagram.api }}</span>
+            </div>
 
-      <div class="info">
-        <div class="info__meta">
-          <span class="info__tag">{{ t().tag }}</span>
-          <span class="info__status">{{ t().status }}</span>
-        </div>
-        <h3>Staffly</h3>
-        <p class="info__desc">{{ t().description }}</p>
-        <ul class="bullets">
-          @for (bullet of t().bullets; track bullet) {
-            <li>
-              <span class="bullets__arrow" aria-hidden="true">→</span><span>{{ bullet }}</span>
-            </li>
-          }
-        </ul>
-        <ul class="tech" [attr.aria-label]="t().techLabel">
-          @for (tech of t().tech; track tech) {
-            <li>{{ tech }}</li>
-          }
-        </ul>
-        <div class="info__actions">
-          <a class="btn btn--primary" [routerLink]="[]" fragment="contact">
-            {{ t().cta }}
-            <app-icon name="arrow-right" />
-          </a>
-          <span class="info__private">
-            <app-icon name="lock" [size]="15" />
-            {{ t().privateNote }}
-          </span>
+            <div class="node node--main">
+              <span class="node__kicker">{{ t().diagram.backend.kicker }}</span>
+              <strong class="node__title">{{ t().diagram.backend.title }}</strong>
+              <ul class="modules">
+                @for (module of t().diagram.backend.modules; track module) {
+                  <li>{{ module }}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="edge" aria-hidden="true">
+              <span class="edge__line"></span>
+              <span class="edge__label">{{ t().diagram.orm }}</span>
+            </div>
+
+            <div class="node">
+              <span class="node__kicker">{{ t().diagram.database.kicker }}</span>
+              <strong class="node__title">{{ t().diagram.database.title }}</strong>
+              <span class="node__detail">{{ t().diagram.database.detail }}</span>
+            </div>
+          </figure>
         </div>
       </div>
     </article>

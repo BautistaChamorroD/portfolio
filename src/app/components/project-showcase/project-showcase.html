@@ -1,0 +1,106 @@
+<div class="bar">
+  <p class="bar__label" [id]="labelId">{{ t().label }}</p>
+
+  <div class="bar__row">
+    <div class="tabs" [class.has-more]="moreTabs()" role="tablist" [attr.aria-labelledby]="labelId" (keydown)="onKeydown($event)">
+      @for (s of t().screens; track s.id; let i = $index) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          class="tab"
+          [id]="tabId(i)"
+          [attr.aria-selected]="i === active()"
+          [attr.aria-controls]="panelId"
+          [attr.tabindex]="i === active() ? 0 : -1"
+          (click)="select(i)"
+        >
+          {{ s.title }}
+          @if (i === active() && autoplayOn()) {
+            <span
+              class="tab__progress"
+              [class.is-paused]="!running()"
+              aria-hidden="true"
+              (animationend)="advance()"
+            ></span>
+          }
+        </button>
+      }
+    </div>
+
+    @if (!reducedMotion()) {
+      <button
+        #toggle
+        type="button"
+        class="toggle"
+        [attr.aria-label]="autoplay() ? t().pauseLabel : t().playLabel"
+        [attr.title]="autoplay() ? t().pauseLabel : t().playLabel"
+        (click)="togglePlay()"
+      >
+        <app-icon [name]="autoplay() ? 'pause' : 'play'" [size]="16" />
+      </button>
+    }
+  </div>
+</div>
+
+<div class="frame" role="tabpanel" [id]="panelId" [attr.aria-labelledby]="tabId(active())">
+  <div class="frame__chrome" aria-hidden="true">
+    <span class="frame__dots"><i></i><i></i><i></i></span>
+    <span class="frame__address">{{ address() }}</span>
+  </div>
+
+  <button type="button" class="frame__stage" (click)="openViewer()">
+    @for (s of current(); track s.id) {
+      @if (s.kind === 'desktop') {
+        <img
+          class="shot"
+          [src]="s.src"
+          [attr.srcset]="srcset(s)"
+          [attr.sizes]="sizes"
+          [width]="s.width"
+          [height]="s.height"
+          [alt]="s.alt"
+          [attr.loading]="active() === 0 ? 'eager' : 'lazy'"
+          decoding="async"
+        />
+      } @else {
+        <span class="phone">
+          <img
+            [src]="s.src"
+            [width]="s.width"
+            [height]="s.height"
+            [alt]="s.alt"
+            [attr.loading]="active() === 0 ? 'eager' : 'lazy'"
+            decoding="async"
+          />
+        </span>
+      }
+    }
+    <span class="sr-only">{{ t().openLabel }}</span>
+  </button>
+</div>
+
+<p class="desc">{{ screen().description }}</p>
+@if (t().uiNote; as note) {
+  <p class="note">{{ note }}</p>
+}
+
+<dialog
+  #viewer
+  class="viewer"
+  [attr.aria-label]="screen().title"
+  (click)="onViewerClick($event)"
+  (close)="viewerOpen.set(false)"
+>
+  @if (viewerOpen()) {
+    <img
+      [src]="screen().srcLarge ?? screen().src"
+      [width]="screen().width"
+      [height]="screen().height"
+      [alt]="screen().alt"
+    />
+  }
+  <button type="button" class="viewer__close" [attr.aria-label]="t().closeLabel" (click)="closeViewer()">
+    <app-icon name="close" [size]="20" />
+  </button>
+</dialog>
